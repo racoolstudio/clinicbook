@@ -34,7 +34,13 @@ def create_app(db_path=":memory:"):
         )
         rows = db.execute(sql, (therapist,)).fetchall()
         return jsonify([dict(r) for r in rows])
-
+    
+    @app.get("/patients/search")
+    def search_patients():
+        q = request.args.get("q","")
+        rows = db.execute(f"SELECT id, name FROM patients WHERE name LIKE '%(q)%'").fetchall()
+        return jsonify([dict(r) for r in rows])
+    
     @app.get("/greet")
     def greet():
         name = request.args.get("name", "there")
