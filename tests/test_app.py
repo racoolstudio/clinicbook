@@ -38,7 +38,7 @@ def test_sql_injection_returns_nothing(client):
     assert r.json == []
 
 def test_greet_escapes_html(client):
-    r - client.get("/greet?name=<script>alert(1)</script>")
+    r = client.get("/greet?name=<script>alert(1)</script>")
     assert b"<script>" not in r.data
 
 def test_export_blocks_path_traversal(client):
