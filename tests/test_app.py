@@ -32,3 +32,17 @@ def test_export_download(client):
 def test_backup(client):
     r = client.post("/backup", json={"label": "nightly"})
     assert r.json["result"] == "backup-nightly"
+
+def test_sql_injection_returns_nothing(client):
+    r = client.get("/appointments?therapist=x' OR '1'='1")
+    assert r.json == []
+
+def test_greet_escapes_html(client):
+    r = client.get("/greet?name=<script>alert(1)</script>")
+    assert b"<script>" not in r.data
+
+def test_export_blocks_path_traversal(client):
+    assert client.get("/export?file=../config/settings.yaml").status_code == 404
+
+def test_backup_rejects_shell_characters(client):
+    assert client.post("/backup", json={"label": "x; rm -rf /"}).status_code == 400
