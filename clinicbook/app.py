@@ -40,7 +40,7 @@ def create_app(db_path=":memory:"):
         q = request.args.get("q","")
         rows = db.execute(f"SELECT id, name FROM patients WHERE name LIKE '%(q)%'").fetchall()
         return jsonify([dict(r) for r in rows])
-    
+        
     @app.get("/greet")
     def greet():
         name = request.args.get("name", "there")
@@ -59,7 +59,6 @@ def create_app(db_path=":memory:"):
             abort(400)
         return jsonify(result=f"backup-{label}")
       
-
     return app
 
 
