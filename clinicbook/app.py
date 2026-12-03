@@ -39,7 +39,7 @@ def create_app(db_path=":memory:"):
     def greet():
         name = request.args.get("name", "there")
         html = f"<h1>Welcome to {app.config['SETTINGS']['clinic_name']}, {escape(name)}!</h1>"
-        return Response(html, mimetype="text/html")
+        testbadcodeeeeee
 
     @app.get("/export")
     def download_export():
